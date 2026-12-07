@@ -1,6 +1,6 @@
 # Agentic development workflow
 
-This is the set of agents and skills I use every day to take a user story from a ticket to "Ready for Testing". It is not a demo. It is my real daily workflow. I only removed the details of my former employer.
+This is an example of the agents and skills I'm using in real agentic development work. Together they take a user story from a ticket to "Ready for Testing". It is not a demo: this is the approach I'm working with.
 
 The README explains three things: how the work is specified, how the agents are steered, and how the result is proven. The files in `agents/` and `skills/` are the working instructions themselves. Read them if you want to see the exact wording.
 
@@ -46,13 +46,11 @@ Then the **planner** writes the plan in plan mode: rules, changes per file, test
 
 **State and resume.** The orchestrator keeps a state file for each story: repos, branches, PRs, builds, decisions, steps and open items. A story can be continued in a new session. Before it repeats anything external (push, PR, merge, release, ADO, Teams), the orchestrator checks that it was not already done.
 
-**Notifications at gates only.** The orchestrator posts one line to a Teams channel when it waits at a gate, hits a blocker, or finishes. There is no @mention, so the message waits in a queue and does not interrupt. I process the channel in fixed time slots. All questions from one step go into one message, so one slot can close it.
-
 **Tools by code.** The skills do not use exact MCP server names. They use codes such as `dev-api` or `observability`. Only the orchestrator reads `tools.md`, which maps each code to a real server. It passes the exact names to each agent in the handoff, like any other input. If a name is missing, the orchestrator asks the user once and writes it into `tools.md`.
 
 ## Proof: how the result is verified
 
-**Verify is white-box.** It knows the plan and the diff. It checks the deployed result on dev: the right version is deployed, the service is healthy, migrations are applied. It calls every changed endpoint and checks the response, the published messages, the database records and the logs against the plan. When several services are involved, it runs the flow across them end to end. It returns go or no-go, and prepares access and test data for QA.
+**Verify is white-box.** It knows the plan and the diff. It checks the deployed result on the dev environment: the right version is deployed, the service is healthy, migrations are applied. It calls every changed endpoint and checks the response, the published messages, the database records and the logs against the plan. When several services are involved, it runs the flow across them end to end. It returns go or no-go, and prepares access and test data for QA.
 
 **QA is black-box.** It tests what was asked, not what was built. It never reads the code, the diff, the PR, the plan or the verify checks. It designs cases from the requirements only, in parallel with development. A human approves the cases. QA runs them only after verify said go. Each failed case gets a likely cause: a code bug, a wrong case or an unclear requirement.
 
@@ -64,7 +62,7 @@ Then the **planner** writes the plan in plan mode: rules, changes per file, test
 
 Business logic, architecture and security findings are never fixed automatically. A human decides.
 
-`pr-review` is packaged as a Claude Code plugin, so it can be shared. My team installed it and used it for their own PRs, not only inside this workflow.
+`pr-review` is packaged as a Claude Code plugin, so it can be shared and used on its own, not only inside this workflow.
 
 **Loops.** A problem goes back only to the role and repo that caused it:
 - a review finding → developer → reviewer;
@@ -79,13 +77,13 @@ Business logic, architecture and security findings are never fixed automatically
 | Development | Build with 0 warnings, all tests green, OpenSpec change valid | developer agent |
 | QA design | Test cases approved | human |
 | Shared branch | Merge approved | human (agents cannot merge) |
-| Release | Only dev is deployed; qa and prod stay manual | release agent |
-| Verify | Go on dev, against the plan and the diff | verify agent |
-| QA run | Cases run on dev; any change to shared env state approved | QA agent + human |
+| Release | Only the dev environment is deployed; the qa and prod environments stay manual | release agent |
+| Verify | Go on the dev environment, against the plan and the diff | verify agent |
+| QA run | Cases run on the dev environment; any change to shared environment state approved | QA agent + human |
 | Review | Findings fixed or decided by a human | reviewer agent + human |
 | Hand-over | Story moves to "Ready for Testing"; QA engineers test it next | communicator agent |
 
-Agents release only to dev. Everything after that is a human decision.
+Agents release only to the dev environment. Everything after that is a human decision.
 
 ## Design decisions and why
 
@@ -101,9 +99,7 @@ Agents release only to dev. Everything after that is a human decision.
 
 **Auto-fix is narrow on purpose.** Only conventions and simple test gaps that copy an existing pattern are fixed automatically. Everything else needs a person's judgment.
 
-**Controls are written into the skills.** Risky steps have explicit rules, so the agent does not depend on luck. For example, the release skill explains how to create a release so that qa is never deployed by accident, and how to pick the right build id.
-
-**Three stories at most in parallel.** Before a new story starts, the orchestrator counts the open ones. At three, it stops and asks.
+**Controls are written into the skills.** Risky steps have explicit rules, so the agent does not depend on luck. For example, the release skill explains how to create a release so that the qa environment is never deployed by accident, and how to pick the right build id.
 
 ## Multi-repo stories
 
@@ -115,17 +111,11 @@ Developer, release and reviewer run once per repo. Analyst, planner, verify, QA 
 
 The real setup uses:
 - **Azure DevOps** for work items, PRs, pipelines and releases;
-- **Teams** for notifications at gates and for the final post;
+- **Teams** for the final post with the PRs for review;
 - **OpenSpec** for specs;
-- **MCP servers** for the knowledge base, logs and metrics, the dev API, the dev database and the message bus.
+- **MCP servers** for the knowledge base, logs and metrics, and the API, database and message bus of the dev environment.
 
 `tools.md` keeps the MCP part replaceable. To use another tracker or chat (Jira, Linear, GitHub, GitLab, Slack), you change the ADO and Teams steps in the release and communicator skills. The rest of the flow stays the same.
-
-## How the team worked this way
-
-There was no single strict workflow that everyone in the team had to follow. This repo is my own workflow. What the team shared were the concepts and approaches behind it: spec first, agent-sized tasks with a clean context, independent checks and human gates.
-
-We kept sharing results and improvements with each other: the workflows that worked, the tools we built (such as `pr-review`), and the processes we kept improving. It worked as continuous knowledge sharing, together with AI retrospectives.
 
 ## Repo layout and how to use it
 
@@ -146,7 +136,7 @@ To use it with Claude Code:
 
 ## Limits
 
-**Gates add waiting time.** The flow stops at every gate until a human checks the channel. This is safe, but a story can wait for hours at the plan or cases gate.
+**Gates add waiting time.** The flow stops at every gate until a human approves. This is safe, but a story can wait for hours at the plan or cases gate.
 
 **Agents cannot ask questions directly.** Every question goes back through the orchestrator, and the agent is run again. Each round trip costs time and tokens.
 

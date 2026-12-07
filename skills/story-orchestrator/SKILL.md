@@ -40,8 +40,7 @@ A story touches one or more repos; a single-repo story is a list of one. The ana
   - verify no-go → developer of the repo at fault → release of that repo → verify;
   - failed qa case → by its classification: code bug → developer of the repo at fault → release → verify → qa run; wrong case → fix the case (user approves) → qa run; ambiguous requirement → user.
 - Blocker → ask the user one concrete question, don't work around it.
-- Notify on every stop: before waiting at a gate, on a blocker, and at the final result, post to the user's Teams notifications channel without an @mention, so it queues instead of interrupting. One line, what to act on: `Story <id>: gate plan — approve the plan` / `Story <id>: blocked — <reason>` / `Story <id>: done — Ready for Testing`. Not for routine progress. The user processes the channel in fixed check slots, not right away.
-- Collect every question of a step into one gate message, so one check slot closes it.
+- Collect every question of a step into one gate message.
 - Parallel limit: before starting a new story, count the state files in the stories folder that are not done. At 3 or more, tell the user and wait.
 - Parallelize only independent work.
 - OpenSpec archive reminder: if the developer created an OpenSpec change in a repo, record its name in the state file. At release and at communicator, remind the user to archive it (`openspec archive <change>`) — in the release step's output and in the final result, one line per repo with the change name. Until archived, keep it in open items. No change created → no reminder.
