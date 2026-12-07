@@ -1,0 +1,12 @@
+{
+  "$schema": "https://anthropic.com/claude-code/plugin.schema.json",
+  "name": "pr-review",
+  "version": "0.4.0",
+  "description": "Structured multi-dimension PR review pipeline: business-logic/reliability/architecture/security/conventions/tests reviewers that hunt with concrete failure scenarios, adversarial verify, and auto-fix/needs-verification/human-review triage. Single PR or a whole story across repos.",
+  "author": {
+    "name": "Ivan Kroshko"
+  },
+  "skills": [
+    "./"
+  ]
+}
