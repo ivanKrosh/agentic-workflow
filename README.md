@@ -134,13 +134,15 @@ agents/            one file per role: model, permissions, short instruction
 skills/
   story-*/         one skill per role, plus story-orchestrator
                    (its tools.md maps tool codes → exact MCP server names)
-  pr-review/       the review pipeline (a Claude Code plugin)
+plugins/
+  pr-review/       the review pipeline, packaged as a Claude Code plugin
 ```
 
 To use it with Claude Code:
 1. Copy `agents/` to `~/.claude/agents/` and `skills/` to `~/.claude/skills/`.
-2. Fill in `skills/story-orchestrator/tools.md`, or leave the names empty: the orchestrator asks for each one the first time it is needed.
-3. Ask Claude to take a story through the workflow, for example "take story 1234 to Ready for Testing".
+2. Install `plugins/pr-review` as a Claude Code plugin. The reviewer role runs it.
+3. Fill in `skills/story-orchestrator/tools.md`, or leave the names empty: the orchestrator asks for each one the first time it is needed.
+4. Ask Claude to take a story through the workflow, for example "take story 1234 to Ready for Testing".
 
 ## Limits
 
