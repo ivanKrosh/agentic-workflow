@@ -1,6 +1,6 @@
 # Agentic development workflow
 
-This is an example of the agents and skills I'm using in real agentic development work. Together they take a user story from a ticket to "Ready for Testing". It is not a demo: this is the approach I'm working with.
+This is an example of the agents and skills I'm using in real agentic development work. Together they take a user story from a ticket to the "Ready for Testing" step. It is not a demo: this is the approach I'm working with.
 
 The README explains three things: how the work is specified, how the agents are steered, and how the result is proven. The files in `agents/` and `skills/` are the working instructions themselves. Read them if you want to see the exact wording.
 
